@@ -75,6 +75,7 @@ You can find latest `ChatWootAppConfig` in [**📚 Swagger**]({{< relref "/docs/
                 "snoozed"
             ],
             "markAsRead": true,
+            "markAsReadOnPhoneReply": true,
             "syncMessageStatus": false
         }
     },
@@ -151,6 +152,16 @@ Set in **WAHA**:
 - **Sync message status on WhatsApp ack** - **Sync status** (`conversations.syncMessageStatus: true`)
 
 Direct chats only, a message with attachments is updated once every part is delivered or read.
+
+### Read On Phone Reply
+When you reply in **WhatsApp** on the phone (or another linked device), **WAHA** marks the **Chatwoot** conversation
+as read by the agent and clears its unread count. Enabled by default.
+
+Messages sent from **Chatwoot** or via **API**, and history imports, do not mark the conversation as read.
+
+Set in **WAHA**:
+- **Mark conversations as read when you reply from the phone** - **Mark as read**
+  (`conversations.markAsReadOnPhoneReply: true`)
 
 ## Language
 You can adjust **messages, templates, and branding** in the content WAHA sends to Chatwoot and WhatsApp

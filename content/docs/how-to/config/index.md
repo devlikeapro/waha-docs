@@ -142,6 +142,7 @@ Rarely used:
   after launching the API. Separate session names with a comma.
 - `WAHA_ZIPPER=ZIPUNZIP` - use `zip` and `unzip` system binaries to pack **WEBJS** authentication data. Disabled by default.
   - It's relevant if you're using **WEBJS + MongoDB**. Install `zip` and `unzip` if you don't use our official docker image and set the variable
+- `WAHA_WEBJS_BACKUP_INTERVAL=5m` - how often **WEBJS** backs up the session to PostgreSQL or MongoDB storage. Default `60s`, minimum `60s`.
 
 ### Sessions - Device Name
 
@@ -262,12 +263,14 @@ Read more about [**📚 Swagger**]({{< relref "/docs/how-to/swagger" >}})
 
 ## Proxy
 
-Read more about [**🔌 Proxy**]({{< relref "/docs/how-to/proxy" >}})
+Read more about [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}})
 
 ### Global proxy
 If you need to use a proxy, you can set the following environment variables:
 
-- `WHATSAPP_PROXY_SERVER=localhost:3128`: Use this variable to set the proxy server in the format `host:port`, without http or https.
+- `WHATSAPP_PROXY_SERVER=localhost:3128`: Use this variable to set the proxy server in the format `host:port`
+  or a full URL `scheme://username:password@host:port` (credentials percent-encoded).
+- `WHATSAPP_PROXY_SERVER_SCHEME=http`: proxy scheme - `http` (default), `https` or `socks5`.
 - `WHATSAPP_PROXY_SERVER_USERNAME=username` and `WHATSAPP_PROXY_SERVER_PASSWORD=password`: Use these variables to set up credentials for the proxy.
 - `WHATSAPP_PROXY_SERVER_LIST=host1.example.com:3138,host2.example.com:3138`: Use this variable to set a comma-separated list of addresses to use, using a round-robin algorithm to choose the server for the session.
 - `WHATSAPP_PROXY_SERVER_INDEX_PREFIX=proxy-`: Use this variable to parse the session name for the prefix and find the appropriate session.
@@ -276,7 +279,7 @@ If you need to use a proxy, you can set the following environment variables:
 
 ### Session proxy
 You can configure proxy when you start session by setting `config.proxy` fields.
-Read more about it on [**Session page** ->]({{< relref "/docs/how-to/sessions#configure-proxy" >}}).
+Read more about it on [**🖥️ Sessions**]({{< relref "/docs/how-to/sessions#proxy" >}}).
 
 Keep in mind that session's proxy configuration takes precedence over proxy configuration set by environment variables!
 

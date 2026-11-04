@@ -57,6 +57,48 @@ Latest Version:
 
 👉🏻 Check the [**🔧 Install & Update**]({{< relref "/docs/how-to/install" >}}) page to learn how to update WAHA.
 
+### 2026.11
+{{< autolink-issues repo=devlikeapro/waha >}}
+{{< autolink-prs repo=devlikeapro/waha >}}
+
+🆕 **New**
+- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - SOCKS5 support - closes #2334
+- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - `config.proxy.scheme` - closes #2334
+- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy#api" >}}) - proxy checks API: connect, website, exit IP, WebSocket hold - fix #751, closes #2335
+- `2026.11.1` - [**📤 Send messages**]({{< relref "/docs/how-to/send-messages#send-seen" >}}) - `POST /api/sendSeen` support `"type": "read|played"` - fix #729, pr #2347 
+- `2026.11.1` - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - receive **Group Status** as group `message` events, `isGroupStatus` field in messages - fix #2346, fix #2350
+- `2026.11.1` - **WEBJS** - `WAHA_WEBJS_BACKUP_INTERVAL=5m` - session backup interval for PostgreSQL and MongoDB storage - pr #2392
+- `2026.11.1` - [**🔄 Events**]({{< relref "/docs/how-to/events#messagereaction" >}}) - `_data` field in `message.reaction` - raw engine data - pr #2373
+
+🧩 **ChatWoot**
+- `2026.11.1` - Reply from the phone marks the Chatwoot conversation as read (`conversations.markAsReadOnPhoneReply`) - [**🧩 ChatWoot**]({{< relref "/docs/apps/chatwoot#read-on-phone-reply" >}}) - pr #2385
+
+🛠️ **Fixes**
+- `2026.11.1` - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - `canBeReshared` field (default `true`) - contacts can reshare posted statuses - fix #2348
+- `2026.11.1` - **WEBJS** - fix session stuck in `STARTING` - fix #2379
+- `2026.11.1` - **WEBJS** - fix sending and deleting [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - fix #2063
+- `2026.11.1` - **NOWEB** - fix session stuck without messages and `Stream Errored (ack)` reconnects on `<status>` stanzas - fix #2346
+- `2026.11.1` - **NOWEB** - fix group messages stuck at `PENDING` ack in messages API - fix #2357
+- `2026.11.1` - **NOWEB** - fix session going online with `markOnline: false` - fix #2390
+- `2026.11.1` - **GOWS** - fix group API 500 on PostgreSQL for group names over 100 characters - fix #2387
+- `2026.11.1` - **GOWS** - fix deleted [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) staying on linked WhatsApp Web and Desktop, support `@lid` in `contacts` - fix #2394
+- `2026.11.1` - **ChatWoot** - fix slow message cleanup on PostgreSQL with large message history - fix #2395
+- `2026.11.1` - **PostgreSQL** - respect `sslmode=verify-ca|verify-full` in URL - pr #2391
+- `2026.11.1` - [**🔄 Events**]({{< relref "/docs/how-to/events" >}}) - fix events stopping after an error, parse `__part__` in message ids - fix #2356, fix #2377
+- `2026.11.1` - **GOWS** - fix session stuck in `STARTING` after update or restart - fix #1043
+- `2026.11.1` - **GOWS** - fix `message.ack` with empty message id - fix #2337
+- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - fix `%` in proxy password
+- `2026.11.1` - Fix graceful stop on Windows - pr #2375
+
+📊 **Dashboard**
+- `2026.11.1` - [**📊 Proxy Checks**]({{< relref "/docs/how-to/dashboard#proxy-checks" >}}) - test a proxy from the session config (**Test Proxy**) or the session and worker menus - closes #2335
+
+⚙️ **Updates**
+- `2026.11.1` - **NOWEB** - up proto to `2.3000.1056179073`
+
+{{< /autolink-prs >}}
+{{< /autolink-issues >}}
+
 ### 2026.10
 {{< autolink-issues repo=devlikeapro/waha >}}
 {{< autolink-prs repo=devlikeapro/waha >}}
