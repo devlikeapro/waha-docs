@@ -36,6 +36,7 @@ When the WAHA API changes, refresh `static/swagger/openapi.json` from a locally 
 
 - Check existing posts under `content/blog/waha-*/` before writing a new one — match their structure and tone.
 - Never use backtick `code` syntax inside markdown headers (`##`, `###`) — write identifiers and API paths as plain text in headings.
+- Never use emojis in blog post headers (`##`, `###`) — plain text only. Emojis in bold docs-page links are fine.
 - For every change that has a GitHub issue in the changelog, append the issue link(s) at the end of the line in the post: `— [#1234](https://github.com/devlikeapro/waha/issues/1234)`. Multiple issues comma-separated.
 - Generate the cover with `./scripts/generate-waha-cover.sh` — pick a fresh gradient per release.
 
