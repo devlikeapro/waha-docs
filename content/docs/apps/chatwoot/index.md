@@ -155,13 +155,23 @@ Direct chats only, a message with attachments is updated once every part is deli
 
 ### Read On Phone Reply
 When you reply in **WhatsApp** on the phone (or another linked device), **WAHA** marks the **Chatwoot** conversation
-as read by the agent and clears its unread count. Enabled by default.
+as read by the agent and clears its unread count (enabled by default).
 
-Messages sent from **Chatwoot** or via **API**, and history imports, do not mark the conversation as read.
+To turn it off:
+- via [**📊 Dashboard**]({{< relref "/docs/how-to/dashboard" >}}) - uncheck **Mark conversations as read when you reply from the phone** - **Mark as read**
+- via [**API**](#api) - set `conversations.markAsReadOnPhoneReply` to `false`:
 
-Set in **WAHA**:
-- **Mark conversations as read when you reply from the phone** - **Mark as read**
-  (`conversations.markAsReadOnPhoneReply: true`)
+```jsonc { title="Body" }
+{
+  "config": {
+    // ...
+    "conversations": {
+      // ...
+      "markAsReadOnPhoneReply": false
+    }
+  }
+}
+```
 
 ## Language
 You can adjust **messages, templates, and branding** in the content WAHA sends to Chatwoot and WhatsApp
