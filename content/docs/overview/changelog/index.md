@@ -18,7 +18,7 @@ toc: true
 ## Get Notified
 If you wish to get **Monthly Summary** about WAHA changes, subscribe to our channels.
 
-{{< callout context="note" title="You can subscribe on free tier!" icon="outline/rss" >}}
+{{< callout context="note" title="Subscribe for free to get a monthly release summary!" icon="outline/rss" >}}
 - [**Patreon ->**](https://patreon.com/wa_http_api)
 - [**Boosty ->**](https://boosty.to/wa-http-api)
 {{< /callout >}}
