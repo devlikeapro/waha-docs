@@ -493,6 +493,60 @@ message.from.whatsapp: |-
   {{{text}}}
 ```
 
+### Group Participant Label
+Change how the sender looks in group messages - e.g. hide the `@lid` or phone number and show the name only.
+
+```yaml
+whatsapp.group.message.participant: |-
+  {{#name}}
+  {{{name}}}
+  {{/name}}
+  {{^name}}
+  {{{pushName}}}
+  {{/name}}
+```
+
+- `name` - saved contact name, if any
+- `pushName` - name the participant set in WhatsApp, if any
+- `jid` - phone number id (`123123123@c.us`), if known
+- `lid` - `@lid` of the participant, if known
+- `phoneNumberE164` - phone number in E.164 (`+12025550123`), if known
+- `phoneNumberFormatted` - formatted phone number (`+1 202 555 0123`), if known
+
+The label is a single line - line breaks in the template are removed.
+
+Name with phone number - `Zaher Z. (+1 202 555 0123)`, or `zaher (123123123123123@lid)` when the phone is unknown:
+
+```yaml
+whatsapp.group.message.participant: |-
+  {{#name}}
+  {{{name}}}
+  {{/name}}
+  {{^name}}
+  {{{pushName}}}
+  {{/name}}
+   (
+  {{#phoneNumberFormatted}}
+  {{{phoneNumberFormatted}}}
+  {{/phoneNumberFormatted}}
+  {{^phoneNumberFormatted}}
+  {{{lid}}}
+  {{/phoneNumberFormatted}}
+  )
+```
+
+E.164 phone number only - `+12025550123`, or the push name when the phone is unknown:
+
+```yaml
+whatsapp.group.message.participant: |-
+  {{#phoneNumberE164}}
+  {{{phoneNumberE164}}}
+  {{/phoneNumberE164}}
+  {{^phoneNumberE164}}
+  {{{pushName}}}
+  {{/phoneNumberE164}}
+```
+
 ## How it works
 
 {{< include file="content/docs/apps/about/-how-it-works.md" >}}
