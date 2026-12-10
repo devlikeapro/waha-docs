@@ -57,6 +57,25 @@ Latest Version:
 
 👉🏻 Check the [**🔧 Install & Update**]({{< relref "/docs/how-to/install" >}}) page to learn how to update WAHA.
 
+### 2026.12
+{{< autolink-issues repo=devlikeapro/waha >}}
+{{< autolink-prs repo=devlikeapro/waha >}}
+
+📊 **Dashboard**
+- `2026.12.1` - add Malay translations
+
+🧩 **ChatWoot**
+- `2026.12.1` - add Malay translations
+- `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
+
+🛠️ **Fixes**
+- `2026.12.1` - **WEBJS** - fix empty chat messages on poll vote - fix #2403
+- `2026.12.1` - **GOWS** - handle poll v1-v6 messages - fix #2361
+- `2026.12.1` - **NOWEB** - handle poll v1-v6 messages - fix #2363
+
+{{< /autolink-prs >}}
+{{< /autolink-issues >}}
+
 ### 2026.11
 {{< autolink-issues repo=devlikeapro/waha >}}
 {{< autolink-prs repo=devlikeapro/waha >}}
