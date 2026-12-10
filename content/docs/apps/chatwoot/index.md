@@ -76,7 +76,9 @@ You can find latest `ChatWootAppConfig` in [**📚 Swagger**]({{< relref "/docs/
             ],
             "markAsRead": true,
             "markAsReadOnPhoneReply": true,
-            "syncMessageStatus": false
+            "syncMessageStatus": false,
+            "highDefinitionMediaMode": "private-note",
+            "emojiReplyAsReaction": true
         }
     },
     "enabled": true
@@ -168,6 +170,57 @@ To turn it off:
     "conversations": {
       // ...
       "markAsReadOnPhoneReply": false
+    }
+  }
+}
+```
+
+### HD Photos And Videos
+**WhatsApp** sends an **HD** photo or video as two messages: the standard quality one,
+and an HD copy right after it. **WAHA** posts the HD copy as a **reply** to the standard quality message
+with an **✨ HD quality** title.
+
+Set in **WAHA**:
+- **HD photos and videos** (`conversations.highDefinitionMediaMode`):
+  - **Private note** (`private-note`, default) - HD copy as a private note
+  - **Message** (`message`) - HD copy as a regular message
+  - **Skip** (`skip`) - do not post the HD copy, only the standard quality message
+
+```jsonc { title="Body" }
+{
+  "config": {
+    // ...
+    "conversations": {
+      // ...
+      "highDefinitionMediaMode": "skip"
+    }
+  }
+}
+```
+
+Change the title with the `whatsapp.message.hd.note` template - see [**HD Quality Title**](#hd-quality-title).
+
+### Emoji Reply As Reaction
+**Chatwoot** has no reactions for API inboxes. When an agent uses **Reply to** on a customer message and the reply
+is a **single emoji** (no text, no attachments), **WAHA** sends it as a **reaction** to that WhatsApp message
+instead of a text message (enabled by default).
+
+**WAHA** sends the emoji as a regular text message when:
+- the reply has no **Reply to**, or the replied-to message is not found in WhatsApp
+- the reply has text or attachments, or more than one emoji
+- the reaction fails to send
+
+To turn it off:
+- via [**📊 Dashboard**]({{< relref "/docs/how-to/dashboard" >}}) - **Send emoji replies as reactions** - **Send as text**
+- via [**API**](#api) - set `conversations.emojiReplyAsReaction` to `false`:
+
+```jsonc { title="Body" }
+{
+  "config": {
+    // ...
+    "conversations": {
+      // ...
+      "emojiReplyAsReaction": false
     }
   }
 }
@@ -435,6 +488,14 @@ chatwoot.to.whatsapp.message.media.caption: |-
   {{{ content }}}
   {{/content}}
   {{/singleAttachment}}
+```
+
+### HD Quality Title
+Change the title of the [**HD copy**](#hd-photos-and-videos) of a photo or video, or drop the repeated caption:
+
+```yaml
+whatsapp.message.hd.note: |-
+  *🔍 Full quality*
 ```
 
 ### Chatwoot Integration Contact
