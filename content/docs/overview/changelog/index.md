@@ -67,11 +67,19 @@ Latest Version:
 🧩 **ChatWoot**
 - `2026.12.1` - add Malay translations
 - `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
+- `2026.12.1` - show saved contact name for group participants - fix #2411, closes #2412
+- `2026.12.1` - [customize participant label]({{< relref "/docs/apps/chatwoot#group-participant-label" >}}) in group messages - fix #2369, closes #2413
+- `2026.12.1` - HD photos and videos come as a private note reply (`conversations.highDefinitionMediaMode`) - fix #2378
 
 🛠️ **Fixes**
 - `2026.12.1` - **WEBJS** - fix empty chat messages on poll vote - fix #2403
 - `2026.12.1` - **GOWS** - handle poll v1-v6 messages - fix #2361
+- `2026.12.1` - **GOWS** - fix channel info by `@newsletter` id for not followed channels - fix #2367
+- `2026.12.1` - **GOWS** - fix incoming document fails with `invalid media hmac` - fix #2409
 - `2026.12.1` - **NOWEB** - handle poll v1-v6 messages - fix #2363
+- `2026.12.1` - **NOWEB** - fix session stays `WORKING` but stops receiving messages - fix #2349, fix #2364
+- `2026.12.1` - **NOWEB** - fix memory growth and disconnects on many message retry requests - fix #2396
+- `2026.12.1` - **NOWEB** - fix own [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) not showing on linked WhatsApp Web and Desktop - fix #2381
 
 {{< /autolink-prs >}}
 {{< /autolink-issues >}}
