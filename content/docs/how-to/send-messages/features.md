@@ -14,6 +14,8 @@
 | `POST /api/sendSticker`                                     |                              ✔️                               |  ✔️   | ✔️ ️  |   ✔️   |
 | `POST /api/sendList`                                        |                                                              |       |  ✔️   |   ✔️   |
 | `POST /api/send/link-custom-preview`                        |                                                              |       | ✔️ ️  |   ✔️   |
+| `POST /api/send/pix/key`                                    |                                                              |       |  ✔️  |       |
+| `POST /api/send/pix/charge`                                 |                                                              |       |  ✔️  |       |
 | `POST /api/forwardMessage`                                  | ✔️<br>[#588](https://github.com/devlikeapro/waha/issues/588) |  ✔️   |      |  ✔️   |
 | `POST /api/sendLocation`                                    |                              ✔️                              |  ✔️   |  ✔️  |  ✔️   |
 | `POST /api/startTyping`                                     |                              ✔️                              |  ✔️   |  ✔️  |  ✔️   |
