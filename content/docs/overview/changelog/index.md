@@ -66,6 +66,7 @@ Latest Version:
 
 🧩 **ChatWoot**
 - `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
+- `2026.12.1` - show PIX charge messages - amount, items and PIX code
 - `2026.12.1` - add Malay translations
 - `2026.12.1` - add Traditional Chinese (Taiwan) translations - closes #2429 fix #2376
 - `2026.12.1` - show saved contact name for group participants - fix #2411, closes #2412
