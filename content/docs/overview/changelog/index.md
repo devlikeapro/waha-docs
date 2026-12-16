@@ -62,8 +62,9 @@ Latest Version:
 {{< autolink-prs repo=devlikeapro/waha >}}
 
 🧩 **ChatWoot**
-- `2026.12.1` - add Malay translations
 - `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
+- `2026.12.1` - add Malay translations
+- `2026.12.1` - add Traditional Chinese (Taiwan) translations - closes #2429 fix #2376
 - `2026.12.1` - show saved contact name for group participants - fix #2411, closes #2412
 - `2026.12.1` - [customize participant label]({{< relref "/docs/apps/chatwoot#group-participant-label" >}}) in group messages - fix #2369, closes #2413
 - `2026.12.1` - [HD photos and videos]({{< relref "/docs/apps/chatwoot#hd-photos-and-videos" >}}) mode - fix #2378
@@ -72,6 +73,7 @@ Latest Version:
 - `2026.12.1` - mark chat as read on all replies
 
 🛠️ **Fixes**
+- `2026.12.1` - [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - fix `Failed to open SSE stream: Not Found` in MCP clients - fix #2435, closes #2437
 - `2026.12.1` - **WEBJS** - fix empty chat messages on poll vote - fix #2403
 - `2026.12.1` - **WEBJS** - `PUT /api/reaction` returns the reaction message id and fails if the message is not found
 - `2026.12.1` - **WEBJS** - `message.reaction` sent via API has `source: api`
@@ -87,6 +89,7 @@ Latest Version:
 
 📊 **Dashboard**
 - `2026.12.1` - add Malay translations
+- `2026.12.1` - add Traditional Chinese (Taiwan) translations - closes devlikeapro/waha-hub#2
 
 {{< /autolink-prs >}}
 {{< /autolink-issues >}}
