@@ -698,7 +698,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SessionInfo"
+                  "$ref": "#/components/schemas/SessionDetailedInfo"
                 }
               }
             }
@@ -9589,7 +9589,7 @@
   "info": {
     "title": "WAHA - WhatsApp HTTP API",
     "description": "<b>WhatsApp HTTP API</b> that you can run in a click!<br/><a href=\"/dashboard\"><b>📊 Dashboard</b></a><br/><br/>Learn more:<ul><li><a href=\"https://waha.devlike.pro/\" target=\"_blank\">Documentation</a></li><li><a href=\"https://waha.devlike.pro/docs/how-to/engines/#features\" target=\"_blank\">Supported features in engines</a></li><li><a href=\"https://github.com/devlikeapro/waha\" target=\"_blank\">GitHub - WAHA Core</a></li><li><a href=\"https://github.com/devlikeapro/waha-plus\" target=\"_blank\">GitHub - WAHA Plus</a></li></ul><p>Support the project and get WAHA Plus version!</p><ul><li><a href=\"https://waha.devlike.pro/docs/how-to/plus-version/\" target=\"_blank\">WAHA Plus</a></li><li><a href=\"https://patreon.com/wa_http_api/\" target=\"_blank\">Patreon</a></li><li><a href=\"https://boosty.to/wa-http-api/\" target=\"_blank\">Boosty</a></li><li><a href=\"https://portal.devlike.pro/\" target=\"_blank\">Patron Portal</a></li></ul>",
-    "version": "2026.11.1",
+    "version": "2026.12.1",
     "contact": {}
   },
   "tags": [
@@ -10260,6 +10260,11 @@
             "default": false,
             "description": "Update Chatwoot message status (delivered/read) for messages sent from Chatwoot using WhatsApp acks. Disabled by default"
           },
+          "emojiReplyAsReaction": {
+            "type": "boolean",
+            "default": true,
+            "description": "Send an agent reply that is a single emoji as a WhatsApp reaction."
+          },
           "outgoing": {
             "default": "private-note",
             "enum": [
@@ -10268,6 +10273,16 @@
             ],
             "type": "string",
             "description": "How to show messages sent from WhatsApp (not from ChatWoot): 'private-note' (default) or 'message' - a regular outgoing message, as if an agent sent it."
+          },
+          "highDefinitionMediaMode": {
+            "default": "private-note",
+            "enum": [
+              "private-note",
+              "message",
+              "skip"
+            ],
+            "type": "string",
+            "description": "How to show the HD copy of a photo or video that WhatsApp sends after the standard quality one: 'private-note' (default) or 'message' - a reply to the standard quality message, 'skip' - do not show it."
           },
           "sort": {
             "type": "string",
@@ -10748,6 +10763,44 @@
           }
         }
       },
+      "WebhookEvent": {
+        "type": "string",
+        "enum": [
+          "session.status",
+          "message",
+          "message.reaction",
+          "message.any",
+          "message.ack",
+          "message.ack.group",
+          "message.waiting",
+          "message.revoked",
+          "message.edited",
+          "state.change",
+          "group.join",
+          "group.leave",
+          "group.v2.join",
+          "group.v2.leave",
+          "group.v2.update",
+          "group.v2.participants",
+          "group.v2.participants.join-request",
+          "group.v2.participants.tag",
+          "presence.update",
+          "poll.vote",
+          "poll.vote.failed",
+          "chat.archive",
+          "call.received",
+          "call.accepted",
+          "call.rejected",
+          "label.upsert",
+          "label.deleted",
+          "label.chat.added",
+          "label.chat.deleted",
+          "event.response",
+          "event.response.failed",
+          "engine.event",
+          "*"
+        ]
+      },
       "HmacConfiguration": {
         "type": "object",
         "properties": {
@@ -10805,13 +10858,13 @@
             "description": "You can use https://docs.webhook.site/ to test webhooks and see the payload"
           },
           "events": {
+            "type": "array",
             "example": [
               "message",
               "session.status"
             ],
-            "type": "array",
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/WebhookEvent"
             }
           },
           "hmac": {
@@ -10973,6 +11026,81 @@
             }
           },
           "status": {
+            "type": "string",
+            "enum": [
+              "STOPPED",
+              "STARTING",
+              "SCAN_QR_CODE",
+              "PASSKEY_REQUIRED",
+              "PASSKEY_CONFIRMATION_REQUIRED",
+              "WORKING",
+              "FAILED"
+            ]
+          },
+          "config": {
+            "$ref": "#/components/schemas/SessionConfig"
+          }
+        },
+        "required": [
+          "name",
+          "presence",
+          "timestamps",
+          "status"
+        ]
+      },
+      "SessionEngineInfo": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "WEBJS",
+              "WPP",
+              "NOWEB",
+              "GOWS"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "SessionDetailedInfo": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "default",
+            "description": "Session name (id)"
+          },
+          "apps": {
+            "description": "Apps configured for the session.",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/App"
+            }
+          },
+          "me": {
+            "$ref": "#/components/schemas/MeInfo"
+          },
+          "assignedWorker": {
+            "type": "string"
+          },
+          "presence": {
+            "type": "object"
+          },
+          "timestamps": {
+            "type": "object",
+            "properties": {
+              "activity": {
+                "required": true,
+                "type": "number",
+                "nullable": true
+              }
+            }
+          },
+          "status": {
             "enum": [
               "STOPPED",
               "STARTING",
@@ -10986,13 +11114,17 @@
           },
           "config": {
             "$ref": "#/components/schemas/SessionConfig"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/SessionEngineInfo"
           }
         },
         "required": [
           "name",
           "presence",
           "timestamps",
-          "status"
+          "status",
+          "engine"
         ]
       },
       "SessionCreateRequest": {
