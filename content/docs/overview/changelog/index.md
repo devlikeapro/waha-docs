@@ -62,7 +62,7 @@ Latest Version:
 {{< autolink-prs repo=devlikeapro/waha >}}
 
 🆕 **New**
-- `2026.12.1` - **GOWS** - [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383
+- `2026.12.1` - **GOWS** - [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
 
 🧩 **ChatWoot**
 - `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
