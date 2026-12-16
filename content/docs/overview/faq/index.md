@@ -34,7 +34,6 @@ If you want to host **more sessions** - please check the numbers below
 | 100                                  |        -        |   4CPU / 8GB    |  3-5 CPU / 5GB  | 
 | 500                                  |        -        |        -        | 5-8 CPU / 25GB  |     
 
-{{< include file="content/docs/how-to/install/-the-hosting.md" >}}
 
 ### How to horizontally scale WAHA?
 You can scale WAHA horizontally by **running multiple instances of WAHA** on **different servers**
