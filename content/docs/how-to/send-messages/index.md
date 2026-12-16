@@ -632,6 +632,93 @@ POST /api/sendList
 ```
 
 
+## Send PIX Key
+{{< callout context="caution" icon="outline/alert-octagon" title="Experimental API - May Stop Working Anytime" >}}
+**PIX Key** messages are experimental and may stop working at any time.
+
+We recommend adding fallback logic using
+[**Send Text**](#send-text).
+{{< /callout >}}
+
+Send your **PIX** key (_chave Pix_, Brazil) with a **Copy PIX key** button -
+the recipient copies it and pays any amount in their bank app.
+
+```http request
+POST /api/send/pix/key
+```
+
+```jsonc { title="Body" }
+{
+  "session": "default",
+  "chatId": "111111111111111@lid",
+  "merchantName": "My Store",
+  "key": "pix@example.com",
+  "keyType": "EMAIL",
+  "referenceId": null,
+  "reply_to": null
+}
+```
+
+Fields:
+- `merchantName` - receiver name shown on the card
+- `key` - PIX key
+- `keyType` - `CPF`, `CNPJ`, `PHONE`, `EMAIL` or `EVP` (random key).
+  A `PHONE` key without a country code gets `+55`.
+- `referenceId` - optional, up to 25 letters and digits. Generated when omitted.
+- `reply_to` - optional, the message ID to reply to
+
+## Send PIX Charge
+{{< callout context="caution" icon="outline/alert-octagon" title="Experimental API - May Stop Working Anytime" >}}
+**PIX Charge** messages are experimental and may stop working at any time.
+
+We recommend adding fallback logic using
+[**Send Text**](#send-text).
+{{< /callout >}}
+
+Send a **PIX** charge (_cobrança_, Brazil) - the amount and the items with a **Copy PIX code** button
+(**Review and pay** on WhatsApp Web).
+The code is a PIX _copia e cola_ (BR Code) any bank app can pay.
+
+```http request
+POST /api/send/pix/charge
+```
+
+```jsonc { title="Body" }
+{
+  "session": "default",
+  "chatId": "111111111111111@lid",
+  "merchantName": "My Store",
+  "key": "pix@example.com",
+  "keyType": "EMAIL",
+  "referenceId": "ORDER123",
+  "amount": 2750,
+  "code": null,
+  "description": "Pay by Friday",
+  "items": [
+    { "name": "Monthly fee", "amount": 1250, "quantity": 2 },
+    { "name": "Fee", "amount": 250 }
+  ]
+}
+```
+
+Fields, **amounts are in cents** (`2750` is **R$ 27,50**):
+- `merchantName` - receiver name shown on the card
+- `key` - PIX key
+- `keyType` - `CPF`, `CNPJ`, `PHONE`, `EMAIL` or `EVP` (random key).
+  A `PHONE` key without a country code gets `+55`.
+- `referenceId` - optional, up to 25 letters and digits, shown as the charge number. Generated when omitted.
+- `reply_to` - optional, the message ID to reply to
+- `amount` - amount to pay. Defaults to the items total, `amount` or `items` is required.
+- `code` - optional PIX copy and paste code from your bank or payment provider, for a charge tied to a
+  transaction. When omitted, WhatsApp builds the code from the `key`, the `amount` and the `referenceId`
+  (which becomes the transaction id).
+- `description` - optional text under the charge
+- `items` - optional, must add up to `amount`. `quantity` defaults to `1`.
+  A single **Pagamento** item is shown when omitted.
+
+The API answers `422` when the items do not add up to `amount` or the `code` is not a valid PIX code.
+
+
 ## Send Event
 You can send Event Message using API
 
