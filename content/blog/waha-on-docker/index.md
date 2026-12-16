@@ -64,7 +64,6 @@ to get the right image to use.
 
 {{< /details >}}
 
-{{< include file="content/docs/how-to/install/-the-hosting.md" >}}
 
 
 ## Install
