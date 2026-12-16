@@ -280,10 +280,16 @@ url="https://translate.google.com/translate?sl=en&tl=fr&hl=fr&u=https://waha.dev
 weight = 100
 
 [[main]]
-name = "🇨🇳 简体中文 (Chinese)"
+name = "🇨🇳 简体中文 (Simplified Chinese)"
 parent="language"
 url="https://translate.google.com/translate?sl=en&tl=zh-CN&hl=zh-CN&u=https://waha.devlike.pro/&client=webapp"
 weight = 110
+
+[[main]]
+name = "🇹🇼 繁體中文 (Traditional Chinese)"
+parent="language"
+url="https://translate.google.com/translate?sl=en&tl=zh-TW&hl=zh-TW&u=https://waha.devlike.pro/&client=webapp"
+weight = 115
 
 [[main]]
 name = "🇦🇪 العربية (Arabic)"
