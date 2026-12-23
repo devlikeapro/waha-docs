@@ -48,20 +48,33 @@ When the WAHA API changes, refresh `static/swagger/openapi.json` from a locally 
   - **🛠️ Fixes** - bug fixes and behavior corrections across core, engines, apps, and integrations.
   - **📊 Dashboard** - UI changes, translations, and dashboard-only features.
   - **⚙️ Updates** - version bumps, engine upgrades, and dependency updates.
-- Use the format: `- `YYYY.M.N` - Area - change summary - fix #1234` (or `closes #1234` when applicable).
-- If a change applies to all engines - do not mention any engine in the entry; list engines only when the change is engine-specific.
+- Use the format: `- **ENGINE** Change summary - fix #1234` (or `closes #1234` when applicable):
+  ```
+  - **ALL** Add Malay translations
+  - **ALL** [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - Support MCP `2026-07-28` protocol
+  - **GOWS, NOWEB** Add `addressing=lid|pn` in `/chats`
+  - **GOWS** Fix labels sync - fix #2290
+  ```
+  - **Engine label first, in every entry and section** - **ALL**, **WEBJS**, **GOWS**, **NOWEB** or **WPP**. The page turns
+    it into a colored label and filters by it (`?engine=ALL,GOWS`).
+  - **ALL** - the change applies to all primary engines (**WEBJS**, **GOWS**, **NOWEB**) or does not depend on the engine.
+  - Several engines - one bold block: `**GOWS, NOWEB**`, not `**GOWS**, **NOWEB**` and not on a nested line.
+  - No ` - ` after the label, and start the summary with a capital letter. An area (`[**🟢 Status**](...)`, `**PostgreSQL**`)
+    goes after the label, followed by ` - `; capitalize the summary after it too. Never change the case of `code`.
+  - No version in the entry - it is in the section header.
+  - Applies to `2026.10.1` and newer; do not rewrite older versions.
 - **One engine per entry:** when the same fix lands in several engines with separate issues, write one entry per engine,
-  each with its own issue - `**GOWS** - ... - fix #2361` and `**NOWEB** - ... - fix #2363`, not `**GOWS**, **NOWEB** - ... - fix #2361, fix #2363`.
+  each with its own issue - `**GOWS** ... - fix #2361` and `**NOWEB** ... - fix #2363`, not `**GOWS, NOWEB** ... - fix #2361, fix #2363`.
 - Keep the area short and consistent with the section; ChatWoot entries should not add extra tags like `[core]`, but with **PLUS** if mentioned
 - Link to docs only when it adds value, and keep the text concise.
 - **Line length:** keep each changelog entry short — aim for **120 characters max** (longer is fine when needed, but trim the summary first). The trailing `relref` doc link and `fix #NNNN` reference don't count against the target.
 - Keep entries short - about 120-140 characters of visible text max; one line per change, no explanations or side notes.
-- **Fixes order:** inside **🛠️ Fixes**, sort entries by area: icon page links first (`[**🟢 Status**](...)`, `[**🔄 Events**](...)`), then engines in order **WEBJS**, **GOWS**, **NOWEB**, then other bold areas (`**PostgreSQL**`), then entries without an area. Keep the existing order within each group.
+- **Order:** in every section sort entries by the engine label: **ALL**, then several engines (`**GOWS, NOWEB**`), then **WEBJS**, **GOWS**, **NOWEB**, **WPP**. Keep the existing order within each group.
 - **ChatWoot fixes:** when the version has a **🧩 ChatWoot** section, put ChatWoot fixes there (drop the `**ChatWoot**` area tag), not in **🛠️ Fixes**.
 - **Multi-fix commits:** when a single commit message lists several `Fix #NNNN` lines (e.g. a `[core] Up GOWS` bump that embeds multiple fixes), **split each fix into its own separate changelog entry** — do not collapse them into one line.
-- **Version sections:** each `### YYYY.M` version is **wrapped** in paired autolink shortcodes — opened right after the header and **closed at the end of the section** (before the next `###`). When adding a new version section, always add both the opening and closing tags:
+- **Version sections:** each `### YYYY.M.N` version is **wrapped** in paired autolink shortcodes — opened right after the header and **closed at the end of the section** (before the next `###`). When adding a new version section, always add both the opening and closing tags:
   ```
-  ### YYYY.M
+  ### YYYY.M.N
   {{< autolink-issues repo=devlikeapro/waha >}}
   {{< autolink-prs repo=devlikeapro/waha >}}
 
