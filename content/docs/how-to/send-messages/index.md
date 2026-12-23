@@ -249,11 +249,15 @@ In **groups**, you can mention all participants at once by using the `"all"` key
 ```jsonc { title="Body (Mention All)" }
 {
   "session": "default",
-  "chatId": "111111111111111@lid",
-  "text": "Hi there, check this out!",
+  "chatId": "11111111111@g.us",
+  "text": "Hi @all, check this out!",
   "mentions": [ "all" ]
 }
 ```
+
+- Add `@all` (lowercase) to the `text` or `caption` to send it as the native WhatsApp `@all` mention
+  (**WEBJS**, **NOWEB**, **GOWS**).
+- Without `@all` in the text participants are still mentioned, but nothing is highlighted in the message.
 {{< /callout >}}
 
 ## Send Image
