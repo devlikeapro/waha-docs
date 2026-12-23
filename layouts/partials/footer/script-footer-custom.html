@@ -13,3 +13,7 @@
 */}}
 
 {{ if site.Params.add_ons.docSearch -}} {{ partial "footer/esbuild" (dict "src" "js/docsearch.js" "load" "async" "transpile" false) -}} {{ end -}}
+
+{{ if .HasShortcode "engine-filter" -}}
+  {{ partial "footer/esbuild" (dict "src" "js/engine-filter.js" "load" "defer" "transpile" false) -}}
+{{ end -}}

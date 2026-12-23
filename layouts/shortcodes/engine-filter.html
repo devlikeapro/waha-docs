@@ -1,0 +1,34 @@
+{{/*
+Shortcode: engine-filter
+Dropdown to show only the changelog entries of the selected engines (?engine=ALL,GOWS).
+Filters the lists below it, entries without an engine at the start are always shown.
+
+Logic: assets/js/engine-filter.js. Badge colors: assets/scss/common/_custom.scss
+
+Usage:
+{{< engine-filter >}}
+*/}}
+{{- $engines := slice "ALL" "WEBJS" "GOWS" "NOWEB" "WPP" -}}
+<div class="engine-filter" hidden>
+  <div class="engine-filter-box">
+  Engine
+  {{- range $engines }}
+  <strong class="engine engine-{{ . }}" data-engine="{{ . }}"><button type="button" data-select="{{ . }}" title="Only {{ . }}">{{ . }}</button> <button type="button" data-remove="{{ . }}" aria-label="Remove {{ . }}">&times;</button></strong>
+  {{- end }}
+  <button type="button" class="engine-filter-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false" aria-label="Filter by engine">{{ partial "inline-svg" (dict "src" "outline/filter" "width" "1.1em" "height" "1.1em") }}</button>
+  <div class="dropdown-menu" role="group" aria-label="Filter changes by engine">
+    <div class="engine-filter-row">
+      <button type="button" data-reset>Reset</button>
+    </div>
+    {{- range $engines }}
+    <div class="engine-filter-row">
+      <button type="button" data-pick="{{ . }}" aria-pressed="false">
+        <strong class="engine engine-{{ . }}">{{ . }}</strong>
+        <span class="engine-filter-check engine-{{ . }}">{{ partial "inline-svg" (dict "src" "outline/check" "width" "1.1em" "height" "1.1em") }}</span>
+      </button>
+      <button type="button" data-select="{{ . }}" aria-label="Only {{ . }}">only</button>
+    </div>
+    {{- end }}
+  </div>
+</div>
+</div>
