@@ -51,6 +51,29 @@ GET /api/{session}/chats?limit=100&offset=0&sortBy=messageTimestamp&sortOrder=de
   - `desc` - descending order (New first, A-Z)
   - `asc` - ascending order (Old first, Z-A)
 
+#### Chats Addressing
+WhatsApp can keep the same contact under two ids - [`@lid` and `@c.us`]({{< relref "/docs/how-to/contacts#lid-and-cus" >}}).
+**GOWS** and **NOWEB** merge them into one chat, and you can choose which id to get:
+
+```http request
+GET /api/{session}/chats?addressing=lid
+GET /api/{session}/chats/overview?addressing=lid
+```
+
+- `merge=true|false` - merge `@lid` and `@c.us` chats of the same contact, `true` by default
+- `addressing=pn|lid` - which id to return for merged chats
+  - `addressing=pn` - phone number, `123123123@c.us` (default)
+  - `addressing=lid` - LID, `123123123@lid`
+
+If the mapping between `@lid` and `@c.us` is unknown, you get the original id.
+With `merge=false` you always get the original ids, `addressing` has no effect.
+
+{{< callout context="caution" icon="outline/alert-triangle" title="addressing=lid by default from 2027.6" >}}
+We're going to switch the default from `addressing=pn` to `addressing=lid` in `2027.6`.
+
+If you need `@c.us` ids - explicitly set `addressing=pn` in your requests now.
+{{< /callout >}}
+
 ### Get chats overview
 Get chats "overview" - the API that almost all 
 [**Chat UI**]({{< relref "/docs/how-to/dashboard#chat-ui" >}})
@@ -64,6 +87,9 @@ GET /api/{session}/chats/overview?limit=20&offset=0
 - `limit=100` - limit the number of chats to return
 - `offset=0` - skip the number of chats from the start
 - `ids=11111&ids=999999999999999@lid` - optional, filter result by chat id or phone number
+- `merge=true` and `addressing=pn|lid` - optional, which id to return for merged chats,
+  see [**Chats Addressing**]({{< relref "#chats-addressing" >}}).
+  ⚠️ `lid` will be the default from `2027.6`
 
 
 {{< callout context="tip" icon="outline/hand-finger-right" >}}
