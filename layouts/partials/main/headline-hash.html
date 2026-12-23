@@ -1,0 +1,15 @@
+{{- /*
+  Overrides the doks-core partial: adds "#" anchors to headings.
+  With "colorEngines: true" in the page front matter it also turns bold engine names -
+  **GOWS**, **ALL**, **GOWS, NOWEB** - into colored badges (styles: assets/scss/common/_custom.scss).
+*/ -}}
+{{- $content := . | replaceRE "(<h[2-9] id=\"([^\"]+)\".+)(</h[2-9]+>)" `${1}<a href="#${2}" class="anchor" aria-hidden="true">#</a> ${3}` -}}
+{{- if page.Params.colorEngines -}}
+  {{- $engines := `(ALL|WEBJS|GOWS|NOWEB|WPP)` -}}
+  {{- $pattern := printf `<strong>%s(?:, %s)*</strong>` $engines $engines -}}
+  {{- range findRE $pattern $content | uniq -}}
+    {{- $badges := . | replaceRE `</?strong>|,` "" | replaceRE $engines `<strong class="engine engine-${1}">${1}</strong>` -}}
+    {{- $content = replace $content . $badges -}}
+  {{- end -}}
+{{- end -}}
+{{- $content | safeHTML -}}

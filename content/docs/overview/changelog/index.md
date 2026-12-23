@@ -12,6 +12,7 @@ menu:
     parent: "help"
 weight: 199
 toc: true
+colorEngines: true
 ---
 
 
@@ -57,98 +58,97 @@ Latest Version:
 
 👉🏻 Check the [**🔧 Install & Update**]({{< relref "/docs/how-to/install" >}}) page to learn how to update WAHA.
 
-### 2026.12
+### 2026.12.1
 {{< autolink-issues repo=devlikeapro/waha >}}
 {{< autolink-prs repo=devlikeapro/waha >}}
 
 🆕 **New**
-- `2026.12.1` - **GOWS** - [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
-- `2026.12.1` - [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - support MCP `2026-07-28` protocol
-- `2026.12.1` - highlight `@all` in [group mentions]({{< relref "/docs/how-to/send-messages#mention-contact" >}}) with `mentions: ["all"]` - fix #2445, fix #2230
-- `2026.12.1` - [`addressing=lid|pn`]({{< relref "/docs/how-to/chats#chats-addressing" >}}) in `/chats` and `/chats/overview`
-  - **GOWS**, **NOWEB**
+- **ALL** - [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - support MCP `2026-07-28` protocol
+- **ALL** - highlight `@all` in [group mentions]({{< relref "/docs/how-to/send-messages#mention-contact" >}}) with `mentions: ["all"]` - fix #2445, fix #2230
+- **GOWS, NOWEB** - [`addressing=lid|pn`]({{< relref "/docs/how-to/chats#chats-addressing" >}}) in `/chats` and `/chats/overview`
   - ⚠️ `addressing=lid` will be the default from `2027.6` - set `addressing=pn` now if you need `@c.us`
+- **GOWS** - [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
 
 🧩 **ChatWoot**
-- `2026.12.1` - **WEBJS** - Fix place group reactions in the right conversation - fix #2362
-- `2026.12.1` - show PIX charge messages - amount, items and PIX code
-- `2026.12.1` - add Malay translations
-- `2026.12.1` - add Traditional Chinese (Taiwan) translations - closes #2429 fix #2376
-- `2026.12.1` - show saved contact name for group participants - fix #2411, closes #2412
-- `2026.12.1` - [customize participant label]({{< relref "/docs/apps/chatwoot#group-participant-label" >}}) in group messages - fix #2369, closes #2413
-- `2026.12.1` - [HD photos and videos]({{< relref "/docs/apps/chatwoot#hd-photos-and-videos" >}}) mode - fix #2378
-- `2026.12.1` - [send a single emoji reply as a WhatsApp reaction]({{< relref "/docs/apps/chatwoot#emoji-reply-as-reaction" >}}) (`conversations.emojiReplyAsReaction`) - fix #2402, closes #2414
-- `2026.12.1` - show private notes on customer side too
-- `2026.12.1` - mark chat as read on all replies
-- `2026.12.1` - fix empty name and phone in shared contacts - closes #2442
-- `2026.12.1` - **WEBJS** - support shared contacts messages
+- **ALL** - show PIX charge messages - amount, items and PIX code
+- **ALL** - add Malay translations
+- **ALL** - add Traditional Chinese (Taiwan) translations - closes #2429 fix #2376
+- **ALL** - show saved contact name for group participants - fix #2411, closes #2412
+- **ALL** - [customize participant label]({{< relref "/docs/apps/chatwoot#group-participant-label" >}}) in group messages - fix #2369, closes #2413
+- **ALL** - [HD photos and videos]({{< relref "/docs/apps/chatwoot#hd-photos-and-videos" >}}) mode - fix #2378
+- **ALL** - [send a single emoji reply as a WhatsApp reaction]({{< relref "/docs/apps/chatwoot#emoji-reply-as-reaction" >}}) (`conversations.emojiReplyAsReaction`) - fix #2402, closes #2414
+- **ALL** - show private notes on customer side too
+- **ALL** - mark chat as read on all replies
+- **ALL** - fix empty name and phone in shared contacts - closes #2442
+- **WEBJS** - Fix place group reactions in the right conversation - fix #2362
+- **WEBJS** - support shared contacts messages
 
 🛠️ **Fixes**
-- `2026.12.1` - [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - fix `Failed to open SSE stream: Not Found` in MCP clients - fix #2435, closes #2437
-- `2026.12.1` - **WEBJS** - fix empty chat messages on poll vote - fix #2403
-- `2026.12.1` - **WEBJS** - `PUT /api/reaction` returns the reaction message id and fails if the message is not found
-- `2026.12.1` - **WEBJS** - `message.reaction` sent via API has `source: api`
-- `2026.12.1` - **GOWS** - Fix session stuck in `STARTING` - fix #2439
-- `2026.12.1` - **GOWS** - handle poll v1-v6 messages - fix #2361
-- `2026.12.1` - **GOWS** - fix channel info by `@newsletter` id for not followed channels - fix #2367
-- `2026.12.1` - **GOWS** - fix incoming document fails with `invalid media hmac` - fix #2409
-- `2026.12.1` - **GOWS** - fix [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) sending for contacts >32K
-- `2026.12.1` - **GOWS** - fix sending a contact vCard with a photo
-- `2026.12.1` - **GOWS** - fix messages not delivered to groups with Meta AI - fix #2440
-- `2026.12.1` - **GOWS** - support receiving scheduled messages - fix #2416
-- `2026.12.1` - **NOWEB** - handle poll v1-v6 messages - fix #2363
-- `2026.12.1` - **NOWEB** - `message.reaction` sent via API has `source: api`
-- `2026.12.1` - **NOWEB** - fix session stays `WORKING` but stops receiving messages - fix #2349, fix #2364
-- `2026.12.1` - **NOWEB** - fix memory growth and disconnects on many message retry requests - fix #2396
-- `2026.12.1` - **NOWEB** - fix own [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) not showing on linked WhatsApp Web and Desktop - fix #2381
-- `2026.12.1` - **NOWEB** - fix messages not delivered to groups with Meta AI - fix #2440
+- **ALL** - [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - fix `Failed to open SSE stream: Not Found` in MCP clients - fix #2435, closes #2437
+- **WEBJS** - fix empty chat messages on poll vote - fix #2403
+- **WEBJS** - `PUT /api/reaction` returns the reaction message id and fails if the message is not found
+- **WEBJS** - `message.reaction` sent via API has `source: api`
+- **GOWS** - Fix session stuck in `STARTING` - fix #2439
+- **GOWS** - handle poll v1-v6 messages - fix #2361
+- **GOWS** - fix channel info by `@newsletter` id for not followed channels - fix #2367
+- **GOWS** - fix incoming document fails with `invalid media hmac` - fix #2409
+- **GOWS** - fix [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) sending for contacts >32K
+- **GOWS** - fix sending a contact vCard with a photo
+- **GOWS** - fix messages not delivered to groups with Meta AI - fix #2440
+- **GOWS** - support receiving scheduled messages - fix #2416
+- **NOWEB** - handle poll v1-v6 messages - fix #2363
+- **NOWEB** - `message.reaction` sent via API has `source: api`
+- **NOWEB** - fix session stays `WORKING` but stops receiving messages - fix #2349, fix #2364
+- **NOWEB** - fix memory growth and disconnects on many message retry requests - fix #2396
+- **NOWEB** - fix own [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) not showing on linked WhatsApp Web and Desktop - fix #2381
+- **NOWEB** - fix messages not delivered to groups with Meta AI - fix #2440
 
 📊 **Dashboard**
-- `2026.12.1` - add Malay translations
-- `2026.12.1` - add Traditional Chinese (Taiwan) translations - closes devlikeapro/waha-hub#2
+- **ALL** - add Malay translations
+- **ALL** - add Traditional Chinese (Taiwan) translations - closes devlikeapro/waha-hub#2
 
 {{< /autolink-prs >}}
 {{< /autolink-issues >}}
 
-### 2026.11
+### 2026.11.1
 {{< autolink-issues repo=devlikeapro/waha >}}
 {{< autolink-prs repo=devlikeapro/waha >}}
 
 🆕 **New**
-- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - SOCKS5 support - closes #2334
-- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - `config.proxy.scheme` - closes #2334
-- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy#api" >}}) - proxy checks API: connect, website, exit IP, WebSocket hold - fix #751, closes #2335
-- `2026.11.1` - [**📤 Send messages**]({{< relref "/docs/how-to/send-messages#send-seen" >}}) - `POST /api/sendSeen` support `"type": "read|played"` - fix #729, pr #2347 
-- `2026.11.1` - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - receive **Group Status** as group `message` events, `isGroupStatus` field in messages - fix #2346, fix #2350
-- `2026.11.1` - [**🔄 Events**]({{< relref "/docs/how-to/events#messagereaction" >}}) - add `_data` field in `message.reaction` - pr #2373
-- `2026.11.1` - **WEBJS** - `WAHA_WEBJS_BACKUP_INTERVAL=5m` - session backup interval for PostgreSQL and MongoDB storage - pr #2392
+- **ALL** - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - SOCKS5 support - closes #2334
+- **ALL** - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - `config.proxy.scheme` - closes #2334
+- **ALL** - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy#api" >}}) - proxy checks API: connect, website, exit IP, WebSocket hold - fix #751, closes #2335
+- **ALL** - [**📤 Send messages**]({{< relref "/docs/how-to/send-messages#send-seen" >}}) - `POST /api/sendSeen` support `"type": "read|played"` - fix #729, pr #2347 
+- **ALL** - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - receive **Group Status** as group `message` events, `isGroupStatus` field in messages - fix #2346, fix #2350
+- **ALL** - [**🔄 Events**]({{< relref "/docs/how-to/events#messagereaction" >}}) - add `_data` field in `message.reaction` - pr #2373
+- **WEBJS** - `WAHA_WEBJS_BACKUP_INTERVAL=5m` - session backup interval for PostgreSQL and MongoDB storage - pr #2392
 
 📊 **Dashboard**
-- `2026.11.1` - [**📊 Proxy Checks**]({{< relref "/docs/how-to/dashboard#proxy-checks" >}}) - check if a proxy is good for WhatsApp - closes #2335 
+- **ALL** - [**📊 Proxy Checks**]({{< relref "/docs/how-to/dashboard#proxy-checks" >}}) - check if a proxy is good for WhatsApp - closes #2335 
 
 🧩 **ChatWoot**
-- `2026.11.1` - Reply from the phone marks the Chatwoot conversation as read (`conversations.markAsReadOnPhoneReply`) - [**🧩 ChatWoot**]({{< relref "/docs/apps/chatwoot#read-on-phone-reply" >}}) - pr #2385
-- `2026.11.1` - Fix slow message cleanup on PostgreSQL with large message history - fix #2395
+- **ALL** - Reply from the phone marks the Chatwoot conversation as read (`conversations.markAsReadOnPhoneReply`) - [**🧩 ChatWoot**]({{< relref "/docs/apps/chatwoot#read-on-phone-reply" >}}) - pr #2385
+- **ALL** - Fix slow message cleanup on PostgreSQL with large message history - fix #2395
 
 🛠️ **Fixes**
-- `2026.11.1` - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - `canBeReshared` field (default `true`) - contacts can reshare posted statuses - fix #2348
-- `2026.11.1` - [**🔄 Events**]({{< relref "/docs/how-to/events" >}}) - fix events stopping after an error, parse `__part__` in message ids - fix #2356, fix #2377
-- `2026.11.1` - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - fix `%` in proxy password
-- `2026.11.1` - **WEBJS** - fix session stuck in `STARTING` - fix #2379
-- `2026.11.1` - **WEBJS** - fix sending and deleting [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - fix #2063
-- `2026.11.1` - **GOWS** - fix group API 500 on PostgreSQL for group names over 100 characters - fix #2387
-- `2026.11.1` - **GOWS** - fix deleted [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) staying on linked WhatsApp Web and Desktop, support `@lid` in `contacts` - fix #2394
-- `2026.11.1` - **GOWS** - fix session stuck in `STARTING` after update or restart - fix #1043
-- `2026.11.1` - **GOWS** - fix `message.ack` with empty message id - fix #2337
-- `2026.11.1` - **NOWEB** - fix session stuck without messages and `Stream Errored (ack)` reconnects on `<status>` stanzas - fix #2346
-- `2026.11.1` - **NOWEB** - fix group messages stuck at `PENDING` ack in messages API - fix #2357
-- `2026.11.1` - **NOWEB** - fix session going online with `markOnline: false` - fix #2390
-- `2026.11.1` - **PostgreSQL** - respect `sslmode=verify-ca|verify-full` in URL - pr #2391
-- `2026.11.1` - Fix graceful stop on Windows - pr #2375
+- **ALL** - [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - `canBeReshared` field (default `true`) - contacts can reshare posted statuses - fix #2348
+- **ALL** - [**🔄 Events**]({{< relref "/docs/how-to/events" >}}) - fix events stopping after an error, parse `__part__` in message ids - fix #2356, fix #2377
+- **ALL** - [**🌐 Proxy**]({{< relref "/docs/how-to/proxy" >}}) - fix `%` in proxy password
+- **ALL** - **PostgreSQL** - respect `sslmode=verify-ca|verify-full` in URL - pr #2391
+- **ALL** - Fix graceful stop on Windows - pr #2375
+- **WEBJS** - fix session stuck in `STARTING` - fix #2379
+- **WEBJS** - fix sending and deleting [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) - fix #2063
+- **GOWS** - fix group API 500 on PostgreSQL for group names over 100 characters - fix #2387
+- **GOWS** - fix deleted [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) staying on linked WhatsApp Web and Desktop, support `@lid` in `contacts` - fix #2394
+- **GOWS** - fix session stuck in `STARTING` after update or restart - fix #1043
+- **GOWS** - fix `message.ack` with empty message id - fix #2337
+- **NOWEB** - fix session stuck without messages and `Stream Errored (ack)` reconnects on `<status>` stanzas - fix #2346
+- **NOWEB** - fix group messages stuck at `PENDING` ack in messages API - fix #2357
+- **NOWEB** - fix session going online with `markOnline: false` - fix #2390
 
 
 ⚙️ **Updates**
-- `2026.11.1` - **NOWEB** - up proto to `2.3000.1056179073`
+- **NOWEB** - up proto to `2.3000.1056179073`
 
 {{< /autolink-prs >}}
 {{< /autolink-issues >}}
