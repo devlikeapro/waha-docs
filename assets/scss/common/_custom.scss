@@ -343,3 +343,40 @@
     justify-content: center;
   }
 }
+
+// Engine badges (changelog) - see layouts/partials/main/headline-hash.html
+// WEBJS and NOWEB follow layouts/shortcodes/feature.html, GOWS is orange because its cyan is too close to WEBJS
+// name: (light text, dark text, tint)
+$engines: (
+  "ALL": (#b02a5b, #ff9dbf, #e8488a),
+  "WEBJS": (#1a56c4, #8ab4f8, #4285f4),
+  "GOWS": (#9a4a00, #ffb870, #f28c28),
+  "NOWEB": (#256b25, #86d686, #339933),
+  "WPP": (#5c6370, #b4bac5, #9ca3af),
+);
+
+.engine {
+  display: inline-block;
+  min-width: 4.75em;
+  padding: 0.1em 0.45em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@each $name, $colors in $engines {
+  .engine-#{$name} {
+    color: nth($colors, 1);
+    background-color: rgba(nth($colors, 3), 0.14);
+  }
+}
+
+@include color-mode(dark) {
+  @each $name, $colors in $engines {
+    .engine-#{$name} {
+      color: nth($colors, 2);
+      background-color: rgba(nth($colors, 3), 0.2);
+    }
+  }
+}
