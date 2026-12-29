@@ -7,8 +7,8 @@
 | **Get chats overview** <br> `GET /api/{session}/chats/overview`                        |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
 | **Get chat picture** <br> `GET /api/{session}/chats/{chatId}/picture`                  |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
 | **Unread chat** <br> `POST /api/{session}/chats/{chatId}/unread`                       |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
-| **Archive chat** <br> `POST /api/{session}/chats/{chatId}/archive`                     |  ✔️   | ✔️  |      |  ✔️¹  |
-| **Unarchive chat** <br> `POST /api/{session}/chats/{chatId}/unarchive`                 |  ✔️   | ✔️  |      |  ✔️¹  |
+| **Archive chat** <br> `POST /api/{session}/chats/{chatId}/archive`                     |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
+| **Unarchive chat** <br> `POST /api/{session}/chats/{chatId}/unarchive`                 |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
 | **Delete chat** <br> `DELETE /api/{session}/chats/{chatId}`                            |  ✔️   | ✔️  |      |       |
 | **Read messages** <br> `POST /api/{session}/chats/{chatId}/messages/read`              |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |
 | **Get messages** <br> `GET /api/{session}/chats/{chatId}/messages`                     |  ✔️   | ✔️  |  ✔️  |  ✔️¹  |

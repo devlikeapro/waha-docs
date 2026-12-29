@@ -517,7 +517,8 @@ What is **NOT filtered**:
       "status": true,
       "groups": false,
       "channels": true,
-      "broadcast": true
+      "broadcast": true,
+      "bots": true
     }
   }
 }
@@ -527,6 +528,7 @@ What is **NOT filtered**:
 - `config.ignore.groups=true` - ignore [**👥 Groups**]({{< relref "/docs/how-to/groups" >}})
 - `config.ignore.channels=true` - ignore [**📢 Channels**]({{< relref "/docs/how-to/channels" >}})
 - `config.ignore.broadcast=true` - ignore 📡 Broadcast (`*@broadcast`), excluding `status@broadcast` (use `config.ignore.status` for Status)
+- `config.ignore.bots=true` - ignore 🤖 Bots like Meta AI (`*@bot`)
 
 If you don't provide `config.ignore` - it'll use configuration from environment variables [**⚙️ Configuration**]({{< relref "/docs/how-to/config#sessions---ignore-chats" >}}).
 

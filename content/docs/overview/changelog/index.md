@@ -64,9 +64,11 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
 🆕 **New**
 - **ALL** [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - Support MCP `2026-07-28` protocol
 - **ALL** Highlight `@all` in [group mentions]({{< relref "/docs/how-to/send-messages#mention-contact" >}}) with `mentions: ["all"]` - fix #2445, fix #2230
+- **ALL** [**🖥️ Sessions - Ignore**]({{< relref "/docs/how-to/sessions#ignore" >}}) 🤖 Bots (Meta AI) - `config.ignore.bots`
 - **GOWS, NOWEB** [`addressing=lid|pn`]({{< relref "/docs/how-to/chats#chats-addressing" >}}) in `/chats` and `/chats/overview`
   - ⚠️ `addressing=lid` will be the default from `2027.6` - set `addressing=pn` now if you need `@c.us`
 - **GOWS** [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
+- **GOWS** [**💬 Chats** - Archive and unarchive chat]({{< relref "/docs/how-to/chats#archive-chat" >}}) - closes #2453, fix #2452
 
 🧩 **ChatWoot**
 - **ALL** Show PIX charge messages - amount, items and PIX code
@@ -79,6 +81,7 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
 - **ALL** Show private notes on customer side too
 - **ALL** Mark chat as read on all replies
 - **ALL** Fix empty name and phone in shared contacts - closes #2442
+- **ALL** Fix `Phone number should be in e164 format` error in `@bot` chats (Meta AI) - fix #2466, closes #2467
 - **WEBJS** Fix place group reactions in the right conversation - fix #2362
 - **WEBJS** Support shared contacts messages
 
