@@ -28,8 +28,8 @@ Here's the list of features that are available by [**🏭 Engines**]({{< relref 
 When you send status you can provide optional `contacts` field - list of contacts to send status to.
 
 - [**WEBJS**]({{< relref "/docs/how-to/engines#webjs" >}}) engine **doesn't suppport** `contacts` field. You can send status to all contacts (or configure white/black list in the app before).
-- [**NOWEB**]({{< relref "/docs/how-to/engines#noweb" >}}) engine **supports** `contacts` field, you must [**🏭 Enable NOWEB Store before using these endpoints**]({{< relref "/docs/engines/NOWEB#store" >}})
-- [**GOWS**]({{< relref "/docs/how-to/engines#gows" >}}) engine **supports** `contacts` field.
+- [**NOWEB**]({{< relref "/docs/how-to/engines#noweb" >}}) engine **supports** `contacts` field, you must [**🏭 Enable NOWEB Store before using these endpoints**]({{< relref "/docs/engines/NOWEB#store" >}}). If you don't set it, the status goes to all contacts in the store.
+- [**GOWS**]({{< relref "/docs/how-to/engines#gows" >}}) engine **supports** `contacts` field. If you don't set it, the status follows [your status privacy](#get-status-privacy) from the app.
 
 You can fetch your contacts using [**👤 Contacts API**]({{< relref "/docs/how-to/contacts#get-all-contacts" >}}).
 
@@ -254,6 +254,25 @@ After that you can set it when you send status messages:
   ...
 }
 ```
+
+### Get Status Privacy
+Get who receives your statuses by default, as configured in the app.
+
+```http request
+GET /api/{session}/status/privacy
+```
+
+```jsonc { title="Response" }
+{
+  "type": "blacklist",
+  "contacts": ["11111111111@c.us", "22222222222@c.us"]
+}
+```
+
+- `type`
+  - `contacts` - all your contacts, `contacts` is empty
+  - `blacklist` - all your contacts **except** the ones in `contacts`
+  - `whitelist` - **only** the ones in `contacts`
 
 ## How-to
 ### Get status messages

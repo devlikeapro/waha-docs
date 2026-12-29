@@ -69,6 +69,7 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
   - ⚠️ `addressing=lid` will be the default from `2027.6` - set `addressing=pn` now if you need `@c.us`
 - **GOWS** [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
 - **GOWS** [**💬 Chats** - Archive and unarchive chat]({{< relref "/docs/how-to/chats#archive-chat" >}}) - closes #2453, fix #2452
+- **ALL** [**🟢 Status** - Get status privacy]({{< relref "/docs/how-to/status#get-status-privacy" >}}) - closes #2448, fix #2443
 
 🧩 **ChatWoot**
 - **ALL** Show PIX charge messages - amount, items and PIX code

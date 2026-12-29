@@ -3,6 +3,7 @@
 
 | **API**                                                                        | WEBJS | WPP | NOWEB | GOWS  |
 |--------------------------------------------------------------------------------|:-----:|:---:|:-----:|:-----:|
+| **Get Status Privacy** </br> `GET /api/{session}/status/privacy`               |  ✔️   |     |  ✔️   |  ✔️   |
 | **Send Text Status** </br> `POST /api/{session}/status/text`                   |  ✔️   | ✔️  |  ✔️   |  ✔️   |
 | **Send Image Status** </br> `POST /api/{session}/status/image`                 |  ✔️   | ✔️  |  ✔️   |  ✔️   |
 | **Send Voice Status** </br> `POST /api/{session}/status/voice`                 |  ✔️   | ✔️  |  ✔️   |  ✔️   |
