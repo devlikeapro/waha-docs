@@ -63,13 +63,13 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
 
 🆕 **New**
 - **ALL** [**🧩 MCP**]({{< relref "/docs/apps/mcp" >}}) - Support MCP `2026-07-28` protocol
-- **ALL** Highlight `@all` in [group mentions]({{< relref "/docs/how-to/send-messages#mention-contact" >}}) with `mentions: ["all"]` - fix #2445, fix #2230
 - **ALL** [**🖥️ Sessions - Ignore**]({{< relref "/docs/how-to/sessions#ignore" >}}) 🤖 Bots (Meta AI) - `config.ignore.bots`
+- **ALL** [**🟢 Status** - Get status privacy]({{< relref "/docs/how-to/status#get-status-privacy" >}}) - closes #2448, fix #2443
+- **ALL** Highlight `@all` in [group mentions]({{< relref "/docs/how-to/send-messages#mention-contact" >}}) with `mentions: ["all"]` - fix #2445, fix #2230
 - **GOWS, NOWEB** [`addressing=lid|pn`]({{< relref "/docs/how-to/chats#chats-addressing" >}}) in `/chats` and `/chats/overview`
   - ⚠️ `addressing=lid` will be the default from `2027.6` - set `addressing=pn` now if you need `@c.us`
 - **GOWS** [**📤 Send PIX messages**]({{< relref "/docs/how-to/send-messages#send-pix-key" >}}) - closes #2401, closes #2383, fix #2102
 - **GOWS** [**💬 Chats** - Archive and unarchive chat]({{< relref "/docs/how-to/chats#archive-chat" >}}) - closes #2453, fix #2452
-- **ALL** [**🟢 Status** - Get status privacy]({{< relref "/docs/how-to/status#get-status-privacy" >}}) - closes #2448, fix #2443
 
 🧩 **ChatWoot**
 - **ALL** Show PIX charge messages - amount, items and PIX code
@@ -91,6 +91,7 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
 - **WEBJS** Fix empty chat messages on poll vote - fix #2403
 - **WEBJS** `PUT /api/reaction` returns the reaction message id and fails if the message is not found
 - **WEBJS** `message.reaction` sent via API has `source: api`
+- **WEBJS** Fix wrong mimetype for voice messages and voice statuses sent with `convert: true`
 - **GOWS** Fix session stuck in `STARTING` - fix #2439
 - **GOWS** Handle poll v1-v6 messages - fix #2361
 - **GOWS** Fix channel info by `@newsletter` id for not followed channels - fix #2367
@@ -105,6 +106,7 @@ Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide fo
 - **NOWEB** Fix memory growth and disconnects on many message retry requests - fix #2396
 - **NOWEB** Fix own [**🟢 Status**]({{< relref "/docs/how-to/status" >}}) not showing on linked WhatsApp Web and Desktop - fix #2381
 - **NOWEB** Fix messages not delivered to groups with Meta AI - fix #2440
+- **NOWEB** Fix history sync saving messages from [ignored chats]({{< relref "/docs/how-to/sessions#ignore" >}})
 
 📊 **Dashboard**
 - **ALL** Add Malay translations
