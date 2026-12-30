@@ -52,7 +52,7 @@ You will get notifications about new releases in associated email!
 
 ## Versions
 {{< callout context="tip" title="New version is out?" icon="outline/refresh" >}}
-Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide for Docker, Coolify and EasyPanel.
+Follow the [**How to Update WAHA**]({{< relref "/blog/waha-update" >}}) guide for **Docker**, **Coolify** and **EasyPanel**.
 {{< /callout >}}
 
 {{< engine-filter >}}
